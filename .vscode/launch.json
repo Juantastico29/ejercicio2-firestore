@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Ejercicio 2: iniciar servidor y abrir Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:3001",
+      "webRoot": "${workspaceFolder}/src",
+      "preLaunchTask": "npm: start"
+    },
+    {
+      "name": "Ejercicio 2: abrir Chrome (servidor ya iniciado)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:3001",
+      "webRoot": "${workspaceFolder}/src"
+    }
+  ]
+}

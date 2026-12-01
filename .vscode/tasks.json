@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "npm",
+      "script": "start",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "react-scripts",
+        "pattern": {
+          "regexp": "^.*$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Starting the development server",
+          "endsPattern": "Compiled successfully|Compiled with warnings"
+        }
+      },
+      "options": {
+        "env": {
+          "PORT": "3001",
+          "BROWSER": "none"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Firestore emulator",
+      "type": "shell",
+      "command": "npm run emulators",
+      "isBackground": true,
+      "problemMatcher": [],
+      "options": {
+        "env": {
+          "JAVA_HOME": "C:\\Program Files\\Amazon Corretto\\jdk21.0.8_9",
+          "PATH": "C:\\Program Files\\Amazon Corretto\\jdk21.0.8_9\\bin;${env:PATH}"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}
