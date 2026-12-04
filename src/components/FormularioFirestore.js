@@ -51,6 +51,8 @@ class FormularioFirestore extends Component {
 
     this.setState({ enviando: true, mensajeExito: "", mensajeError: "" });
 
+    let temporizadorEspera;
+
     try {
       const promesaGuardado = addDoc(collection(db, "registros_formulario"), {
         nombre: this.state.nombre.trim(),
@@ -62,15 +64,15 @@ class FormularioFirestore extends Component {
 
       // Evita que el botón quede en "Guardando..." si Firebase no responde
       promesaGuardado.catch(() => {});
-      await Promise.race([
-        promesaGuardado,
-        new Promise((_, rechazar) =>
-          setTimeout(
-            () => rechazar(new Error("Tiempo de espera agotado")),
-            15000
-          )
-        )
-      ]);
+      const tiempoEspera = new Promise((_, rechazar) => {
+        temporizadorEspera = setTimeout(
+          () => rechazar(new Error("Tiempo de espera agotado")),
+          15000
+        );
+      });
+
+      await Promise.race([promesaGuardado, tiempoEspera]);
+      clearTimeout(temporizadorEspera);
 
       this.validator.hideMessages();
       this.setState({
@@ -82,6 +84,7 @@ class FormularioFirestore extends Component {
         mensajeExito: "Registro validado y guardado correctamente en Firestore Database."
       });
     } catch (error) {
+      clearTimeout(temporizadorEspera);
       console.error("Error al guardar en Firestore:", error);
       this.setState({
         enviando: false,

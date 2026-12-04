@@ -151,7 +151,7 @@ Esto es válido **solo para el examen/desarrollo**. En producción hay que exigi
 
 ## Emulador local (opcional)
 
-El emulador se activa automáticamente si `config.js` conserva los valores de ejemplo `TU_*`, o de forma explícita con `REACT_APP_USE_EMULATORS=true` en un archivo `.env.local`:
+El emulador se activa de forma explícita con `REACT_APP_USE_EMULATORS=true` en un archivo `.env.local` (es lo que comprueba `src/firebase/config.js`; los valores `TU_*` no activan nada por sí solos):
 
 ```bash
 npm run emulators
