@@ -24,6 +24,7 @@ ejercicio2-firestore/
 │   └── tasks.json               # Tareas: npm start y emulador
 ├── public/
 │   └── index.html
+├── build/                   # salida compilada (publicada en Netlify)
 ├── src/
 │   ├── components/
 │   │   └── FormularioFirestore.js   # Formulario, validaciones y envío a Firestore
@@ -37,6 +38,7 @@ ejercicio2-firestore/
 ├── firebase.json                # Reglas, índices y puertos del emulador
 ├── firestore.indexes.json
 ├── firestore.rules              # Reglas de seguridad de la colección
+├── netlify.toml                 # Configuración de build en Netlify
 ├── package.json
 ├── package-lock.json
 └── README.md
@@ -115,6 +117,12 @@ Después limpia el formulario, oculta las validaciones y muestra una alerta de c
    ```
 
 4. Completar el formulario y comprobar el guardado en **Firebase Console → Firestore Database → Datos**, donde aparecerá la colección `registros_formulario`.
+
+---
+
+## Despliegue en Netlify
+
+La versión final está publicada en [https://ejercicio2-firestore.netlify.app/](https://ejercicio2-firestore.netlify.app/). `netlify.toml` indica `npm run build` y publica la carpeta `build/`, por lo que el sitio se actualiza automáticamente al pushear al repositorio.
 
 ---
 
